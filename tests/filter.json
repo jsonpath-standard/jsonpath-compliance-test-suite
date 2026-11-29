@@ -3876,6 +3876,21 @@
       "tags": [
         "case"
       ]
+    },
+    {
+      "name": "parenthesized expression is not comparable, left",
+      "selector": "$[?(@.a)==1]",
+      "invalid_selector": true
+    },
+    {
+      "name": "parenthesized expression is not comparable, right",
+      "selector": "$[?1==(@.a)]",
+      "invalid_selector": true
+    },
+    {
+      "name": "not not exists",
+      "selector": "$[?!!@.a]",
+      "invalid_selector": true
     }
   ]
 }
