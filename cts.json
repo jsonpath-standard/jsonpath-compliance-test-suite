@@ -4900,6 +4900,21 @@
       ]
     },
     {
+      "name": "filter, parenthesized expression is not comparable, left",
+      "selector": "$[?(@.a)==1]",
+      "invalid_selector": true
+    },
+    {
+      "name": "filter, parenthesized expression is not comparable, right",
+      "selector": "$[?1==(@.a)]",
+      "invalid_selector": true
+    },
+    {
+      "name": "filter, not not exists",
+      "selector": "$[?!!@.a]",
+      "invalid_selector": true
+    },
+    {
       "name": "index selector, first element",
       "selector": "$[0]",
       "document": [
