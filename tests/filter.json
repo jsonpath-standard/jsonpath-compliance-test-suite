@@ -3911,6 +3911,46 @@
       "name": "not not exists",
       "selector": "$[?!!@.a]",
       "invalid_selector": true
+    },
+    {
+      "name": "unpaired high surrogate escape in a filter literal is invalid",
+      "selector": "$[?'\\uD800' == '\\uD800']",
+      "invalid_selector": true,
+      "tags": [
+        "unicode"
+      ]
+    },
+    {
+      "name": "strings are ordered by Unicode scalar value",
+      "selector": "$[?@ > '\\uE000']",
+      "document": [
+        "😀"
+      ],
+      "result": [
+        "😀"
+      ],
+      "result_paths": [
+        "$[0]"
+      ],
+      "tags": [
+        "unicode"
+      ]
+    },
+    {
+      "name": "filter literals accept a raw supplementary character",
+      "selector": "$[?@ == '😀']",
+      "document": [
+        "😀"
+      ],
+      "result": [
+        "😀"
+      ],
+      "result_paths": [
+        "$[0]"
+      ],
+      "tags": [
+        "unicode"
+      ]
     }
   ]
 }

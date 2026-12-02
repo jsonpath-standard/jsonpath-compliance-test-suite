@@ -54,6 +54,24 @@
       ]
     },
     {
+      "name": "length counts a supplementary Unicode character once",
+      "selector": "$[?length(@) == 1]",
+      "document": [
+        "😀"
+      ],
+      "result": [
+        "😀"
+      ],
+      "result_paths": [
+        "$[0]"
+      ],
+      "tags": [
+        "function",
+        "length",
+        "unicode"
+      ]
+    },
+    {
       "name": "array data",
       "selector": "$[?length(@.a)>=2]",
       "document": [
