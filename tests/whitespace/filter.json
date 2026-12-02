@@ -1,6 +1,15 @@
 {
   "tests": [
     {
+      "name": "nonbreaking space before a segment is invalid",
+      "selector": "$\u00a0.a",
+      "invalid_selector": true,
+      "tags": [
+        "unicode",
+        "whitespace"
+      ]
+    },
+    {
       "name": "space between question mark and expression",
       "selector": "$[? @.a]",
       "document": [
