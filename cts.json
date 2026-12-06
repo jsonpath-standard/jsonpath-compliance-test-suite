@@ -1041,6 +1041,27 @@
       ]
     },
     {
+      "name": "basic, multiple selectors, index and slice, full slice",
+      "selector": "$[0,:]",
+      "document": [
+        0,
+        1,
+        2
+      ],
+      "result": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "result_paths": [
+        "$[0]",
+        "$[0]",
+        "$[1]",
+        "$[2]"
+      ]
+    },
+    {
       "name": "filter, existence, without segments",
       "selector": "$[?@]",
       "document": {
@@ -4966,6 +4987,14 @@
       "name": "filter, not not exists",
       "selector": "$[?!!@.a]",
       "invalid_selector": true
+    },
+    {
+      "name": "filter, unknown function",
+      "selector": "$[?foo(@.a)]",
+      "invalid_selector": true,
+      "tags": [
+        "function"
+      ]
     },
     {
       "name": "index selector, first element",
@@ -9470,6 +9499,26 @@
       ]
     },
     {
+      "name": "functions, search, pattern is not a string",
+      "selector": "$.values[?search(@, value(@))]",
+      "document": {
+        "values": [
+          "abc",
+          true
+        ]
+      },
+      "result": [
+        "abc"
+      ],
+      "result_paths": [
+        "$['values'][0]"
+      ],
+      "tags": [
+        "function",
+        "search"
+      ]
+    },
+    {
       "name": "functions, value, single-value nodelist",
       "selector": "$[?value(@.*)==4]",
       "document": [
@@ -9545,6 +9594,24 @@
     {
       "name": "functions, value, result must be compared",
       "selector": "$[?value(@.a)]",
+      "invalid_selector": true,
+      "tags": [
+        "function",
+        "value"
+      ]
+    },
+    {
+      "name": "functions, value, result must be compared, in a disjunction",
+      "selector": "$[?@.a || value(@.b)]",
+      "invalid_selector": true,
+      "tags": [
+        "function",
+        "value"
+      ]
+    },
+    {
+      "name": "functions, value, result must be compared, in a conjunction",
+      "selector": "$[?value(@.a) && @.b]",
       "invalid_selector": true,
       "tags": [
         "function",
@@ -10609,6 +10676,16 @@
       "result_paths": [
         "$[0]['a']"
       ],
+      "tags": [
+        "function",
+        "length",
+        "whitespace"
+      ]
+    },
+    {
+      "name": "whitespace, functions, space inside the index of an absolute singular selector",
+      "selector": "$..[?length(@)==length($[ 0].a)]",
+      "invalid_selector": true,
       "tags": [
         "function",
         "length",
@@ -13262,6 +13339,70 @@
       "result_paths": [
         "$['a']",
         "$['b']"
+      ],
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "name": "whitespace, selectors, space between root and double dot",
+      "selector": "$ ..a",
+      "document": {
+        "a": "ab"
+      },
+      "result": [
+        "ab"
+      ],
+      "result_paths": [
+        "$['a']"
+      ],
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "name": "whitespace, selectors, newline between root and double dot",
+      "selector": "$\n..a",
+      "document": {
+        "a": "ab"
+      },
+      "result": [
+        "ab"
+      ],
+      "result_paths": [
+        "$['a']"
+      ],
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "name": "whitespace, selectors, tab between root and double dot",
+      "selector": "$\t..a",
+      "document": {
+        "a": "ab"
+      },
+      "result": [
+        "ab"
+      ],
+      "result_paths": [
+        "$['a']"
+      ],
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "name": "whitespace, selectors, return between root and double dot",
+      "selector": "$\r..a",
+      "document": {
+        "a": "ab"
+      },
+      "result": [
+        "ab"
+      ],
+      "result_paths": [
+        "$['a']"
       ],
       "tags": [
         "whitespace"

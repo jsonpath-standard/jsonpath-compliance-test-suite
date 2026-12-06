@@ -81,6 +81,24 @@
         "function",
         "value"
       ]
+    },
+    {
+      "name": "result must be compared, in a disjunction",
+      "selector": "$[?@.a || value(@.b)]",
+      "invalid_selector": true,
+      "tags": [
+        "function",
+        "value"
+      ]
+    },
+    {
+      "name": "result must be compared, in a conjunction",
+      "selector": "$[?value(@.a) && @.b]",
+      "invalid_selector": true,
+      "tags": [
+        "function",
+        "value"
+      ]
     }
   ]
 }

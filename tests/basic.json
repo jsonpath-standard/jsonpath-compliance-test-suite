@@ -1038,6 +1038,27 @@
       "tags": [
         "function"
       ]
+    },
+    {
+      "name": "multiple selectors, index and slice, full slice",
+      "selector": "$[0,:]",
+      "document": [
+        0,
+        1,
+        2
+      ],
+      "result": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "result_paths": [
+        "$[0]",
+        "$[0]",
+        "$[1]",
+        "$[2]"
+      ]
     }
   ]
 }
