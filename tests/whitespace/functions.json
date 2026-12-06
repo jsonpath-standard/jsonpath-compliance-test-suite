@@ -647,6 +647,16 @@
         "function",
         "length"
       ]
+    },
+    {
+      "name": "space inside the index of an absolute singular selector",
+      "selector": "$..[?length(@)==length($[ 0].a)]",
+      "invalid_selector": true,
+      "tags": [
+        "whitespace",
+        "function",
+        "length"
+      ]
     }
   ]
 }

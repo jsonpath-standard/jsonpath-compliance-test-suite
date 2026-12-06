@@ -543,6 +543,70 @@
       "tags": [
         "whitespace"
       ]
+    },
+    {
+      "name": "space between root and double dot",
+      "selector": "$ ..a",
+      "document": {
+        "a": "ab"
+      },
+      "result": [
+        "ab"
+      ],
+      "result_paths": [
+        "$['a']"
+      ],
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "name": "newline between root and double dot",
+      "selector": "$\n..a",
+      "document": {
+        "a": "ab"
+      },
+      "result": [
+        "ab"
+      ],
+      "result_paths": [
+        "$['a']"
+      ],
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "name": "tab between root and double dot",
+      "selector": "$\t..a",
+      "document": {
+        "a": "ab"
+      },
+      "result": [
+        "ab"
+      ],
+      "result_paths": [
+        "$['a']"
+      ],
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "name": "return between root and double dot",
+      "selector": "$\r..a",
+      "document": {
+        "a": "ab"
+      },
+      "result": [
+        "ab"
+      ],
+      "result_paths": [
+        "$['a']"
+      ],
+      "tags": [
+        "whitespace"
+      ]
     }
   ]
 }

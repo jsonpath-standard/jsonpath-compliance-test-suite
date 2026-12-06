@@ -530,6 +530,26 @@
         "function",
         "search"
       ]
+    },
+    {
+      "name": "pattern is not a string",
+      "selector": "$.values[?search(@, value(@))]",
+      "document": {
+        "values": [
+          "abc",
+          true
+        ]
+      },
+      "result": [
+        "abc"
+      ],
+      "result_paths": [
+        "$['values'][0]"
+      ],
+      "tags": [
+        "function",
+        "search"
+      ]
     }
   ]
 }

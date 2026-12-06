@@ -3911,6 +3911,14 @@
       "name": "not not exists",
       "selector": "$[?!!@.a]",
       "invalid_selector": true
+    },
+    {
+      "name": "unknown function",
+      "selector": "$[?foo(@.a)]",
+      "invalid_selector": true,
+      "tags": [
+        "function"
+      ]
     }
   ]
 }
