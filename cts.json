@@ -4968,6 +4968,46 @@
       "invalid_selector": true
     },
     {
+      "name": "filter, unpaired high surrogate escape in a filter literal is invalid",
+      "selector": "$[?'\\uD800' == '\\uD800']",
+      "invalid_selector": true,
+      "tags": [
+        "unicode"
+      ]
+    },
+    {
+      "name": "filter, strings are ordered by Unicode scalar value",
+      "selector": "$[?@ > '\\uE000']",
+      "document": [
+        "😀"
+      ],
+      "result": [
+        "😀"
+      ],
+      "result_paths": [
+        "$[0]"
+      ],
+      "tags": [
+        "unicode"
+      ]
+    },
+    {
+      "name": "filter, filter literals accept a raw supplementary character",
+      "selector": "$[?@ == '😀']",
+      "document": [
+        "😀"
+      ],
+      "result": [
+        "😀"
+      ],
+      "result_paths": [
+        "$[0]"
+      ],
+      "tags": [
+        "unicode"
+      ]
+    },
+    {
       "name": "index selector, first element",
       "selector": "$[0]",
       "document": [
@@ -8104,6 +8144,24 @@
       ]
     },
     {
+      "name": "functions, length, length counts a supplementary Unicode character once",
+      "selector": "$[?length(@) == 1]",
+      "document": [
+        "😀"
+      ],
+      "result": [
+        "😀"
+      ],
+      "result_paths": [
+        "$[0]"
+      ],
+      "tags": [
+        "function",
+        "length",
+        "unicode"
+      ]
+    },
+    {
       "name": "functions, length, array data",
       "selector": "$[?length(@.a)>=2]",
       "document": [
@@ -9549,6 +9607,15 @@
       "tags": [
         "function",
         "value"
+      ]
+    },
+    {
+      "name": "whitespace, filter, nonbreaking space before a segment is invalid",
+      "selector": "$ .a",
+      "invalid_selector": true,
+      "tags": [
+        "unicode",
+        "whitespace"
       ]
     },
     {
