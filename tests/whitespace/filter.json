@@ -424,6 +424,49 @@
       "tags": [
         "whitespace"
       ]
+    },
+    {
+      "name": "space before the closing parenthesis of a comparison",
+      "selector": "$[?(1 == 1 )]",
+      "document": [
+        0
+      ],
+      "result": [
+        0
+      ],
+      "result_paths": [
+        "$[0]"
+      ],
+      "tags": [
+        "whitespace",
+        "filter"
+      ]
+    },
+    {
+      "name": "trailing space after the final segment is invalid",
+      "selector": "$.a ",
+      "invalid_selector": true,
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "name": "space inside a singular index segment is invalid",
+      "selector": "$[?@[ 0 ] == 1]",
+      "invalid_selector": true,
+      "tags": [
+        "whitespace",
+        "filter"
+      ]
+    },
+    {
+      "name": "space inside a singular name segment is invalid",
+      "selector": "$[?@['a' ] == 1]",
+      "invalid_selector": true,
+      "tags": [
+        "whitespace",
+        "filter"
+      ]
     }
   ]
 }
