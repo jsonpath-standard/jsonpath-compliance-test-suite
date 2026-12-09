@@ -3935,6 +3935,11 @@
       "invalid_selector": true
     },
     {
+      "name": "filter, decimal literal with two minus signs is invalid",
+      "selector": "$[?@ == --1.5]",
+      "invalid_selector": true
+    },
+    {
       "name": "filter, equals number, invalid no int digit",
       "selector": "$[?@.a==.1]",
       "invalid_selector": true
@@ -3952,6 +3957,11 @@
     {
       "name": "filter, equals number, invalid leading 0",
       "selector": "$[?@.a==01]",
+      "invalid_selector": true
+    },
+    {
+      "name": "filter, decimal literal with a leading zero is invalid",
+      "selector": "$[?@ == 01.5]",
       "invalid_selector": true
     },
     {
@@ -10031,6 +10041,49 @@
         "$[0]"
       ],
       "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "name": "whitespace, filter, space before the closing parenthesis of a comparison",
+      "selector": "$[?(1 == 1 )]",
+      "document": [
+        0
+      ],
+      "result": [
+        0
+      ],
+      "result_paths": [
+        "$[0]"
+      ],
+      "tags": [
+        "filter",
+        "whitespace"
+      ]
+    },
+    {
+      "name": "whitespace, filter, trailing space after the final segment is invalid",
+      "selector": "$.a ",
+      "invalid_selector": true,
+      "tags": [
+        "whitespace"
+      ]
+    },
+    {
+      "name": "whitespace, filter, space inside a singular index segment is invalid",
+      "selector": "$[?@[ 0 ] == 1]",
+      "invalid_selector": true,
+      "tags": [
+        "filter",
+        "whitespace"
+      ]
+    },
+    {
+      "name": "whitespace, filter, space inside a singular name segment is invalid",
+      "selector": "$[?@['a' ] == 1]",
+      "invalid_selector": true,
+      "tags": [
+        "filter",
         "whitespace"
       ]
     },
